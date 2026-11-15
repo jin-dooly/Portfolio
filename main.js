@@ -98,6 +98,10 @@ function setRoll(v, instant) {
   num.setAttribute('aria-label', v + '일');
 }
 let idx = -1, timer = null, playing = true;
+function clearCells() {
+  cells.forEach((c) => { c.style.transitionDelay = '0s'; c.classList.remove('lit', 'past'); });
+}
+// instant: 숫자를 굴리지 않고 바로 바꿈 (처음 시작, 반복이 다시 시작될 때)
 function stage(i, instant) {
   const p = P[i];
   setRoll(p.days, instant);
@@ -108,15 +112,31 @@ function stage(i, instant) {
     el.classList.toggle('show', n <= i);
     if (el.tagName === 'SPAN') el.classList.toggle('now', n === i);
   });
-  cells.forEach((c) => { c.classList.remove('lit', 'past'); c.style.transitionDelay = '0s'; });
-  P.forEach((q, k) => { if (k < i) q.cells.forEach((c) => c.classList.add('past')); });
-  const step = instant ? 0 : Math.min(18, 500 / p.cells.length);
-  p.cells.forEach((c, k) => { c.style.transitionDelay = k * step + 'ms'; c.classList.add('lit'); });
+  // 바뀌는 칸만 건드림: 지난 프로젝트는 연하게, 지금 프로젝트는 순서대로 켜짐 (다른 칸은 그대로 둬서 깜빡이지 않게)
+  P.forEach((q, k) => {
+    if (k === i) return;
+    q.cells.forEach((c) => {
+      const want = k < i ? 'past' : '';
+      if (c.classList.contains('lit') || c.classList.contains('past') !== (want === 'past')) {
+        c.style.transitionDelay = '0s';
+        c.classList.remove('lit');
+        c.classList.toggle('past', want === 'past');
+      }
+    });
+  });
+  const step = Math.min(18, 500 / p.cells.length);
+  p.cells.forEach((c, k) => { c.style.transitionDelay = k * step + 'ms'; c.classList.remove('past'); c.classList.add('lit'); });
   cntEl.classList.toggle('done', i === P.length - 1);
 }
 const HOLD = [1500, 1300, 1300, 3200]; // 단계마다 머무는 시간, 마지막(2일)은 길게
 function next() {
   idx = (idx + 1) % P.length;
+  if (idx === 0 && cells.some((c) => c.classList.contains('lit'))) {
+    // 반복이 다시 시작될 때: 잔디를 한 번 비운 뒤 첫 프로젝트부터 다시 켬 (한꺼번에 번쩍이지 않게)
+    clearCells();
+    timer = setTimeout(() => { stage(0, true); timer = setTimeout(next, HOLD[0]); }, 450);
+    return;
+  }
   stage(idx, idx === 0);
   timer = setTimeout(next, HOLD[idx]);
 }
@@ -128,6 +148,12 @@ function setPlaying(on) {
   if (on) timer = setTimeout(next, 600);
 }
 playBtn.addEventListener('click', () => setPlaying(!playing));
+// 탭이 가려져 있는 동안은 멈춤 (돌아왔을 때 밀린 단계가 한꺼번에 바뀌며 번쩍이지 않게)
+document.addEventListener('visibilitychange', () => {
+  if (!playing) return;
+  clearTimeout(timer);
+  if (!document.hidden) timer = setTimeout(next, 600);
+});
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { idx = P.length - 1; stage(idx, true); setPlaying(false); }
 else next();
 addEventListener('scroll', () => {
