@@ -272,3 +272,9 @@ document.querySelectorAll('.ico img[data-srcs]').forEach((img) => {
   img.onerror = () => { k += 1; if (k < srcs.length) img.src = srcs[k]; else img.remove(); };
   img.src = srcs[0];
 });
+
+/* 헤더의 이름을 누르면 맨 위로 (주소창에 #이 붙지 않게) */
+document.querySelector('header .brand').addEventListener('click', (e) => {
+  e.preventDefault();
+  scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});

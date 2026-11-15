@@ -5,7 +5,8 @@
   a{color:inherit}
   header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;font-size:14px;z-index:20;transition:background .3s}
   header.solid{background:rgba(14,15,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  header b{font-weight:800}
+  header .brand{font-weight:800;color:var(--ink);text-decoration:none;transition:color .2s}
+  header .brand:hover{color:var(--acc)}
   header nav{display:flex;gap:22px;color:var(--mute)}
   header nav a{text-decoration:none}
   header nav a{position:relative;padding:4px 0;transition:color .25s}
