@@ -29,7 +29,7 @@
   .count #num{display:inline-flex}
   .roll{display:inline-flex;align-items:flex-start;overflow-x:visible;overflow-y:clip;height:1em;line-height:1;letter-spacing:0}
   .roll .col{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-  .roll .col{flex:none}
+  .roll .col{flex:none;will-change:transform;backface-visibility:hidden}
   .roll .col span{flex:none;height:1em;width:.6em;text-align:center}
   .roll .col+.col{margin-left:-.02em}
   .count small{font-size:.26em;letter-spacing:-.02em;margin-left:.2em;color:var(--mute);font-weight:700}
@@ -289,11 +289,33 @@
   footer h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.05em;line-height:1.05}
   footer h2 em{font-style:normal;color:var(--acc)}
   footer .ct{display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+  .ct-wrap{display:flex;align-items:flex-end;gap:34px}
+  /* 손 흔드는 잔디 캐릭터 */
+  .buddy{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .px{--px:5px;display:grid;gap:1.5px}
+  .px i{border-radius:1px;opacity:0;transform:scale(.3);transition:opacity .3s,transform .3s,background-color .15s}
+  .px.built i{opacity:1;transform:none}
+  .px i.h{background:var(--acc)}
+  .px i.b{background:rgba(198,255,61,.32)}
+  .px i.g{background:#8fdc3a}
+  .px i.w{background:#f2f0ea}
+  .px i.p{background:#ff8fb1}
+  .px i.m{background:#0e0f12}
+  .buddy.hop .px{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes hop{30%{transform:translateY(-4px)}}
+  .px i.d{background:#0e0f12}
+  .px i.a{background:var(--acc)}
+  .px i.off{opacity:0!important}
+  .bubble{font:700 11px ui-monospace,monospace;color:#0e0f12;background:var(--acc);padding:3px 6px;border-radius:5px;position:relative;white-space:nowrap;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .35s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-4px;border:4px solid transparent;border-top-color:var(--acc);border-bottom:0}
+  .bubble span{display:inline-block;animation:nudge 1s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateX(3px)}}
+  .buddy.talk .bubble{opacity:1;transform:none}
   .ct-name{display:flex;align-items:baseline;gap:10px}
-  .ct-name b{font-size:clamp(26px,2.6vw,34px);font-weight:900;letter-spacing:-.04em}
-  .ct-name span{font-size:14px;color:var(--mute)}
-  footer dl{display:grid;grid-template-columns:auto auto;gap:6px 16px;font-size:15px;text-align:right}
-  footer dt{font:700 11px ui-monospace,monospace;color:var(--dim);letter-spacing:.06em;align-self:center;text-align:left}
+  .ct-name b{font-size:clamp(30px,3vw,40px);font-weight:900;letter-spacing:-.04em}
+  .ct-name span{font-size:16px;color:var(--mute)}
+  footer dl{display:grid;grid-template-columns:auto auto;gap:8px 18px;font-size:17px;text-align:right}
+  footer dt{font:700 12px ui-monospace,monospace;color:var(--dim);letter-spacing:.06em;align-self:center;text-align:left}
   footer dd a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--acc)}
   footer dd a:hover{color:var(--acc)}
 
@@ -311,6 +333,7 @@
     .mates{gap:8px}.av{width:58px;height:58px;border-radius:16px}.av svg{width:24px;height:24px}.mate b{font-size:16px}.mate small,.tm{font-size:11px}
     .wgrid{grid-template-columns:1fr 1fr;gap:12px}.pd3{grid-template-columns:1fr;gap:18px}.wc-foot{flex-direction:column;align-items:flex-start}.wc-days{font-size:28px}.pdetail{padding:20px}
     .co,.skills,.rules{grid-template-columns:1fr}.d-row{flex-wrap:wrap;gap:6px 12px}.d-title{width:auto}.d-chg{flex-basis:100%;order:5}.d-x{margin-left:auto}.d-body{padding-left:20px}.chat{padding:18px}.msg{max-width:94%}.co-side{position:static}
-    footer .ct{align-items:flex-start}footer dl{text-align:left}
+    footer .ct{align-items:flex-start}.ct-wrap{flex-direction:column;align-items:flex-start;gap:20px}.bubble span{transform:rotate(90deg)}footer dl{text-align:left}
   }
   @media (max-width:600px){.wgrid{grid-template-columns:1fr}.wc-foot{flex-direction:row;align-items:center}}
+  @media (min-width:901px){section.blk{padding-top:170px;padding-bottom:170px}}

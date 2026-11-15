@@ -304,3 +304,68 @@ document.querySelector('header .brand').addEventListener('click', (e) => {
   e.preventDefault();
   scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 });
+
+/* 푸터: 잔디 칸으로 만든 새싹 캐릭터가 하나씩 켜진 뒤 손을 흔듦 */
+(() => {
+  const px = document.getElementById('px'), buddy = document.getElementById('buddy');
+  if (!px) return;
+  // g 새싹, h 얼굴, d 눈, w 눈 반짝임, p 볼, m 입, b 몸, a 왼팔
+  const BASE = [
+    '    gg  gg    ',
+    '     gggg     ',
+    '      gg      ',
+    '    hhhhhh    ',
+    '   hhhhhhhh   ',
+    '  hhhhhhhhhh  ',
+    '  hhwdhhwdhh  ',
+    '  hhddhhddhh  ',
+    '  hpphhhhpph  ',
+    '  hhhhmmhhhh  ',
+    '   hhhhhhhh   ',
+    '    hhhhhh    ',
+    '   abbbbbb    ',
+    '   abbbbbb    ',
+    '    bb  bb    ',
+  ];
+  // 흔드는 오른팔 두 자세 [행, 열]
+  const WAVE = [
+    [[12, 10], [11, 11]],
+    [[12, 10], [12, 11]],
+  ];
+  const R = BASE.length, C = BASE[0].length;
+  px.style.gridTemplateColumns = `repeat(${C}, var(--px))`;
+  px.style.gridTemplateRows = `repeat(${R}, var(--px))`;
+  const cell = {};
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    const el = document.createElement('i'); const t = BASE[r][c];
+    el.className = t === ' ' ? 'off' : t;
+    el.style.transitionDelay = Math.round(Math.random() * 600) + 'ms';
+    px.appendChild(el); cell[r + ',' + c] = el;
+  }
+  const armCells = new Set(WAVE.flat().map(([r, c]) => r + ',' + c));
+  function pose(k) {
+    armCells.forEach((key) => { const [r, c] = key.split(',').map(Number); cell[key].className = BASE[r][c] === ' ' ? 'off' : BASE[r][c]; });
+    WAVE[k].forEach(([r, c]) => { cell[r + ',' + c].className = 'a'; });
+  }
+  // 눈 깜빡임: 위 칸은 얼굴색으로 덮고 아래 칸만 남김
+  const eyeTop = ['6,4', '6,5', '6,8', '6,9'].map((k) => cell[k]);
+  const blink = (on) => eyeTop.forEach((el, k) => { el.className = on ? 'h' : (k % 2 ? 'd' : 'w'); });
+  let timers = [], running = false;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function waveLoop() {
+    buddy.classList.remove('hop'); void buddy.offsetWidth; buddy.classList.add('hop');
+    for (let k = 0; k < 6; k++) later(() => pose(k % 2), k * 240);
+    later(() => blink(true), 1900);
+    later(() => blink(false), 2040);
+    later(waveLoop, 3400);
+  }
+  function start() {
+    if (running) return; running = true;
+    pose(0);
+    px.classList.add('built');
+    later(() => { px.querySelectorAll('i').forEach((el) => (el.style.transitionDelay = '0s')); buddy.classList.add('talk'); waveLoop(); }, 1000);
+  }
+  function stop() { running = false; timers.forEach(clearTimeout); timers = []; pose(0); blink(false); }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { pose(0); px.classList.add('built'); buddy.classList.add('talk'); return; }
+  new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold: 0.4 }).observe(buddy);
+})();
