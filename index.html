@@ -286,7 +286,7 @@
         <header class="case-head has-side side-phones">
           <div class="head-main">
             <p class="kicker">
-              사이드 프로젝트, 2026.11, 기획부터 배포까지 1인
+              사이드 프로젝트, 2026.11 ~ 진행 중, 기획부터 배포까지 1인
             </p>
             <div class="title-row">
               <h2>내 머리 위 비행기</h2>
@@ -444,8 +444,20 @@
                       <td>통신 두절, 상태 불확실, 임무 종료 표시</td>
                     </tr>
                     <tr>
-                      <td>예비 소스 자동 전환, 백오프</td>
+                      <td>고도별 아이콘 색과 범례</td>
+                      <td>기체 상태별 색 구분</td>
+                    </tr>
+                    <tr>
+                      <td>예상 노선 "확인 안 됨" 표시</td>
+                      <td>확인되지 않은 임무 정보 구분</td>
+                    </tr>
+                    <tr>
+                      <td>두 소스 번갈아 호출, 자동 전환, 백오프</td>
                       <td>데이터 소스 장애 대응</td>
+                    </tr>
+                    <tr>
+                      <td>숨긴 탭의 구독 잠시 해제</td>
+                      <td>보지 않는 화면의 데이터 구독 정리</td>
                     </tr>
                   </tbody>
                 </table>
@@ -656,6 +668,30 @@
                     </p>
                   </div>
                 </li>
+                <li>
+                  <time>11.14</time>
+                  <div>
+                    <h4>한 소스만 부르던 방식을 두 소스 번갈아 부르기로</h4>
+                    <p>
+                      서버 로그를 보니 한 소스를 5초마다 부르면 1분에 앞의
+                      3~4번만 성공했습니다. 요청마다 두 소스를 번갈아 먼저 불러
+                      소스마다 1분에 6번으로 줄이고, API 키로 IP가 아닌 키
+                      기준으로 제한을 받게 했습니다.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <time>12.01</time>
+                  <div>
+                    <h4>맞지 않는 예상 노선을 숨기지 않고 "확인 안 됨"으로</h4>
+                    <p>
+                      편명으로 찾은 노선이 지금 위치, 방향과 맞지 않을 때 숨기면
+                      "정보 없음"과 구분되지 않았습니다. 점선과 "확인 안 됨"으로
+                      보여 주고, 국내 항공사 위주 14편을 직접 확인해 13편이
+                      맞는 것을 확인했습니다.
+                    </p>
+                  </div>
+                </li>
               </ol>
             </section>
 
@@ -664,10 +700,35 @@
               <p>위에서 다루지 않은 구현만 정리</p>
               <div class="impl-list">
                 <div>
-                  <h4>예비 소스 자동 전환과 백오프</h4>
+                  <h4>두 소스 번갈아 부르기와 백오프</h4>
                   <p>
-                    메인 소스가 실패하면 예비 소스로 같은 요청을 재시도, 둘 다
-                    실패하면 5 → 10 → 20 → 40 → 60초로 간격을 늘림
+                    요청마다 두 소스를 번갈아 먼저 부르고, 실패하면 같은 요청을
+                    다른 소스로 재시도. 둘 다 실패하면 10 → 20 → 40 → 60초로
+                    간격을 늘림
+                  </p>
+                </div>
+                <div>
+                  <h4>고도별 아이콘 색과 범례</h4>
+                  <p>
+                    이착륙 주황, 저고도 황토, 중고도 초록, 순항 보라. 파란색은
+                    선택과 내 위치에 쓰여 겹치지 않게 뺌. 범례는 폰에서 접히는
+                    "고도" 버튼과 카드 고도 칸의 색 점 두 곳에 둠
+                  </p>
+                </div>
+                <div>
+                  <h4>예상 노선</h4>
+                  <p>
+                    편명으로 출발지 → 도착지와 진행 막대를 카드에 표시. 한 번
+                    묻고 끝나는 조회라 MQTT 대신 HTTP로 받고, 서버가 편명별로
+                    캐시(찾음 6시간, 없음 1시간)해 외부 요청은 1분 60번까지만
+                  </p>
+                </div>
+                <div>
+                  <h4>숨긴 탭의 구독 잠시 해제</h4>
+                  <p>
+                    탭이 3분 넘게 숨겨지면 격자 구독만 풀어, 열어만 둔 탭이 서버
+                    폴링과 외부 호출을 붙잡지 않게 함. 따라가기 구독은 착륙
+                    오판을 막으려고 유지
                   </p>
                 </div>
                 <div>
@@ -755,11 +816,26 @@
                   </p>
                 </li>
                 <li>
-                  <span class="plan-state">다음 기능</span>
+                  <span class="plan-state is-done">12.01 완료</span>
                   <b>출발지와 도착지</b>
                   <p>
-                    편명과 현재 상태를 넘어, 이 비행기가 어디서 와서 어디로
-                    가는지 표시
+                    편명으로 찾은 예상 노선과 진행 막대를 지도, 따라가기, 하늘
+                    모드 카드에 표시
+                  </p>
+                </li>
+                <li>
+                  <span class="plan-state is-done">11.14 완료</span>
+                  <b>고도와 상태 구분</b>
+                  <p>
+                    고도 구간별 아이콘 색과 범례로 비행기마다 고도를 한눈에 구분
+                  </p>
+                </li>
+                <li>
+                  <span class="plan-state is-now">확인 중</span>
+                  <b>호출 제한 대응 효과</b>
+                  <p>
+                    두 소스 번갈아 부르기, API 키, 숨긴 탭 구독 해제가 실제로
+                    429를 줄였는지 배포 서버 로그로 확인
                   </p>
                 </li>
                 <li>
@@ -771,18 +847,19 @@
                   </p>
                 </li>
                 <li>
-                  <span class="plan-state">고민 중</span>
-                  <b>고도와 상태 구분</b>
+                  <span class="plan-state">검토</span>
+                  <b>지연과 도착 예정 시각</b>
                   <p>
-                    비행기마다 고도와 상태를 한눈에 구분할 수 있는 UI 고민 중
+                    공항 운항정보 API로 한국 공항 편의 노선을 확인하고 지연,
+                    도착 예정 시각을 붙일지 검토
                   </p>
                 </li>
                 <li>
                   <span class="plan-state">고민 중</span>
                   <b>첫 접속 대기</b>
                   <p>
-                    무료 서버라 첫 접속에 1분 가까이 걸리는 문제를, 기다리는
-                    시간을 보여 주는 방식까지 포함해 고민 중
+                    낮에는 10분마다 서버를 깨워 두지만, 새벽 첫 접속에 1분 가까이
+                    걸리는 동안 기다리는 시간을 보여 주는 방식 고민 중
                   </p>
                 </li>
               </ul>
@@ -791,358 +868,206 @@
         </div>
       </article>
 
-      <!-- ============ 회사 경험 ============ -->
+      <!-- ============ 회사 경험 (요약 + 펼쳐 보기) ============ -->
       <section class="work" id="work" aria-labelledby="work-title">
         <h2 id="work-title" class="sec-title">이큐비알홀딩스에서</h2>
         <p class="sec-sub">
           <b>2024.08 ~ 2026.01</b><br />
           <span>
-            UX/UI팀 프론트엔드 개발자<br />
-            블록체인 기반 웹과 React Native 앱, 키오스크를 만들고
-            운영했습니다.</span
+            UX/UI Developer 팀 프론트엔드 개발자<br />
+            블록체인 기반 React Native 앱과 관리자 웹, 키오스크를 만들고
+            운영했습니다. 항목을 누르면 자세한 내용이 펼쳐집니다.</span
           >
         </p>
 
-        <!-- UMF -->
-        <article class="case case-sub" id="umf">
-          <header class="case-head has-side">
-            <div class="head-main">
-              <p class="kicker">2025.09, 개발자 3명 현장 상주</p>
-              <h3>UMF KOREA 2025 블록체인 입장권</h3>
-              <ul class="case-links">
-                <li>
+        <div class="jobs">
+          <!-- UMF -->
+          <details class="job" id="umf">
+            <summary>
+              <span class="job-k">
+                <b class="job-t">UMF KOREA 2025 블록체인 입장권</b>
+                <span class="job-m">2025.09, Memble 앱 초대권 기능, 현장 상주</span>
+              </span>
+              <span class="job-r"
+                >네트워크가 불안정한 페스티벌 현장에서 <b>300명 이상</b>이 장애
+                없이 입장, 운영 책임자에게 <b>차년도 협업 제안</b></span
+              >
+              <span class="job-tags"><i>현장 관찰</i><i>불안정한 네트워크 대응</i></span>
+              <span class="job-x" aria-hidden="true"></span>
+            </summary>
+            <div class="job-body">
+              <figure class="job-side">
+                <img
+                  src="assets/umf-main.webp"
+                  width="1112"
+                  height="605"
+                  alt="ULTRA KOREA X EQBR 페스티벌 현장과 Memble 앱의 UMF 초대권 화면"
+                  loading="lazy"
+                />
+              </figure>
+              <div class="job-main">
+                <ul class="pts">
+                  <li>
+                    체인 등록을 기다리면 입장 줄이 멈추는 문제를 낙관적
+                    업데이트로 풀어, 체인 처리 완료 전에 즉시 입장 처리
+                  </li>
+                  <li>
+                    행사 전 네트워크 지연 테스트를 제안해 진행하고, 장애 대응
+                    매뉴얼을 준비해 현장에 상주
+                  </li>
+                  <li>
+                    딥링크 쿼리스트링으로 초대 코드를 자동 입력하고, "IV"
+                    접두사로 코드 종류를 프론트엔드에서 먼저 분기
+                  </li>
+                  <li class="res">
+                    관객이 직원용 입장 버튼을 미리 눌러 입장하지 못한 1건을
+                    현장에서 기록하고, 복귀 후 UX 설계를 다시 분석
+                  </li>
+                </ul>
+                <p class="job-links">
                   <a
                     href="https://www.blockmedia.co.kr/archives/975245"
                     target="_blank"
                     rel="noopener"
                     >관련 기사</a
                   >
-                </li>
-              </ul>
-              <dl class="impact">
-                <div>
-                  <dt>개요</dt>
-                  <dd>
-                    회사 앱 Memble의 '초대권' 기능으로, 세계적인 EDM 축제 UMF
-                    KOREA의 블록체인 NFT 입장권을 제공한 프로젝트
-                  </dd>
-                </div>
-                <div>
-                  <dt>임팩트</dt>
-                  <dd>
-                    네트워크가 불안정한 페스티벌 현장에서 <b>300명 이상</b>이
-                    장애 없이 입장, 운영 책임자에게 <b>차년도 협업 제안</b>
-                  </dd>
-                </div>
-                <div>
-                  <dt>배운 점</dt>
-                  <dd>
-                    사용자의 실패는 사무실이 아니라 현장에서 보인다. 한 명의
-                    실패도 설계를 다시 볼 이유가 된다.
-                  </dd>
-                </div>
-              </dl>
+                </p>
+              </div>
             </div>
-            <figure class="side-shot">
-              <img
-                src="assets/umf-main.webp"
-                width="1112"
-                height="605"
-                alt="ULTRA KOREA X EQBR 페스티벌 현장과 Memble 앱의 UMF 초대권 화면"
-                loading="lazy"
-              />
-            </figure>
-          </header>
-          <div class="hl">
-            <section>
-              <div class="hl-k">
-                <span class="tag">현장 관찰</span>
-                <h4>현장에서 직접 본 실패 1건</h4>
-              </div>
-              <ul class="pts">
-                <li>
-                  관객이 직원용 '입장하기' 버튼을 직접 눌러 입장하지 못한 사례를
-                  현장에서 기록
-                </li>
-                <li>
-                  복귀 후 설계상 UX 문제가 없었는지 조사하고, 기획/디자인팀과
-                  원인과 개선 방향 논의
-                </li>
-                <li class="res">
-                  일회성 행사라 적용까지는 못 갔지만, 한 명의 실패도 넘기지 않고
-                  검토
-                </li>
-              </ul>
-            </section>
-            <section>
-              <div class="hl-k">
-                <span class="tag">안정성</span>
-                <h4>불안정한 네트워크를 전제로 설계</h4>
-              </div>
-              <ul class="pts">
-                <li>블록체인 등록을 기다리면 입장 줄이 멈추는 문제</li>
-                <li>낙관적 업데이트로 체인 처리 완료 전에 즉시 입장 처리</li>
-                <li>
-                  행사 전 네트워크 지연 테스트, 장애 대응 매뉴얼 사전 구축
-                </li>
-                <li class="res">300명 이상이 서비스 장애 없이 입장</li>
-              </ul>
-            </section>
-            <section>
-              <div class="hl-k">
-                <span class="tag">UX</span>
-                <h4>입력을 없앤 초대권</h4>
-              </div>
-              <ul class="pts">
-                <li>딥링크 쿼리스트링으로 선물 코드를 모달에 자동 입력</li>
-                <li>
-                  발행 중, 입장 가능, 입장 완료, 만료 등 NFT 입장권 상태별 UI
-                  구현
-                </li>
-                <li class="res">사용자의 코드 수동 입력 과정 제거</li>
-              </ul>
-            </section>
-          </div>
-        </article>
+          </details>
 
-        <!-- Memble -->
-        <article class="case case-sub" id="memble">
-          <header class="case-head">
-            <p class="kicker">2024.10 ~ 2025.12, React Native (iOS, Android)</p>
-            <h3>1년 넘게 운영한 React Native 앱, Memble</h3>
-            <dl class="impact">
-              <div>
-                <dt>개요</dt>
-                <dd>
-                  블록체인 기반 회사 앱 Memble을 React Native(iOS, Android)로
-                  개발하고 1년 넘게 운영한 프로젝트
-                </dd>
-              </div>
-              <div>
-                <dt>임팩트</dt>
-                <dd>
-                  단일 앱을 오너별 공간으로 확장해
-                  <b>스페이스 4개 이상</b> 운영, <b>앱 다운로드 10배</b>. 개선점
-                  <b>45건 이상</b>을 스스로 찾아 약 60% 반영
-                </dd>
-              </div>
-              <div>
-                <dt>배운 점</dt>
-                <dd>
-                  운영 중인 앱에는 완성이 없다. 개발자가 꾸준히 관심을 두고 손볼
-                  때 앱이 살아 있고, 사용자에게 계속 가치를 전할 수 있다.
-                </dd>
-              </div>
-            </dl>
-          </header>
-          <div class="hl">
-            <section>
-              <div class="hl-k">
-                <span class="tag">마이그레이션</span>
-                <h4>단일 앱을 '앱 속 앱' 구조로</h4>
-              </div>
-              <ul class="pts">
-                <li>
-                  오너별 독립 공간(스페이스) 요구사항을 '앱 속 앱'으로 추상화,
-                  설계와 마이그레이션 단독 수행
-                </li>
-                <li>
-                  Stack 하나 → 메인 Stack + 스페이스 전용 Stack, Bottom Tab 중첩
-                  구조
-                </li>
-                <li>스페이스별 탭 메뉴를 서버 데이터로 구성하는 확장 구조</li>
-                <li class="res">
-                  커뮤니티, 초대권, 샵 등 다른 도메인의 스페이스 4개 이상 운영
-                </li>
-              </ul>
-            </section>
-            <section>
-              <div class="hl-k">
-                <span class="tag">트러블슈팅</span>
-                <h4>딥링크와 전환 지연</h4>
-              </div>
-              <ul class="pts">
-                <li>
-                  중첩 네비게이션에서 딥링크 진입 실패 → 목적지 유형(홈, Tab,
-                  Stack)별 분기와 reset 기반 뒤로가기 경로로 안정화
-                </li>
-                <li>
-                  진입마다 스페이스 정보를 새로 불러와 지연 → 마지막 진입 정보를
-                  전역 상태로 관리해 재진입 시 API 호출 제거
-                </li>
-                <li>
-                  브랜딩 애니메이션으로 체감 대기 시간 감소 및 “또 다른
-                  공간”으로 진입하는 유저 경험 제공
-                </li>
-              </ul>
-            </section>
-            <section>
-              <div class="hl-k">
-                <span class="tag">레거시 정리</span>
-                <h4>멈추지 않고 걷어내기</h4>
-              </div>
-              <ul class="pts">
-                <li>
-                  React Native 0.74 → 0.78 업그레이드, iOS 18 SDK 대응과 호환
-                  오류 6건 수정
-                </li>
-                <li>영어 번역문이 키였던 언어팩을 역할 기반 키로 개편</li>
-                <li>
-                  4개 페이지에 복사돼 있던 주문/결제 상태 표시를 공통 컴포넌트로
-                  통합
-                </li>
-              </ul>
-            </section>
-            <section>
-              <div class="hl-k">
-                <span class="tag">UX 개선</span>
-                <h4>아무도 요청하지 않은 불편 45건</h4>
-              </div>
-              <ul class="pts">
-                <li>
-                  작은 닫기 버튼 터치 영역 확장, 커뮤니티 사진 확대/축소 기능
-                  제안 및 추가
-                </li>
-                <li>
-                  안드로이드 시작 화면 중복 노출, 토스트와 바텀시트 터치 영역
-                  충돌 해결
-                </li>
-                <li>
-                  진행 상황, 적용 버전, 우선순위를 문서로 관리하며 정규 업무와
-                  병행
-                </li>
-                <li>
-                  바텀시트는 공통 컴포넌트로, 문구는 기획팀과 UX 라이팅 규칙으로
-                  정리
-                </li>
-                <li class="res">
-                  45건 중 약 60% 반영, 화면마다 반복되던 논의 감소
-                </li>
-              </ul>
-            </section>
-          </div>
-        </article>
-
-        <!-- 키오스크 -->
-        <article class="case case-sub" id="kiosk">
-          <header class="case-head">
-            <p class="kicker">
-              2025.11 ~ 2025.12, macOS(Swift) WKWebView + React
-            </p>
-            <h3>광주과학고 AI 키오스크</h3>
-            <dl class="impact">
-              <div>
-                <dt>개요</dt>
-                <dd>
-                  광주과학고 학생들이 체력·건강 관리와 체육 교과 활동을 하는
-                  키오스크 및 교사용 웹을 만든 프로젝트
-                </dd>
-              </div>
-              <div>
-                <dt>임팩트</dt>
-                <dd>
-                  처음 접한 Swift 환경에서 학생용 키오스크와 교사용 관리자 웹
-                  MVP를 <b>3주 안에</b> 배포
-                </dd>
-              </div>
-              <div>
-                <dt>배운 점</dt>
-                <dd>
-                  책상 앞에서 짠 코드만으로는 키오스크 앞에 선 사용자를 다 담을
-                  수 없다. 기기와 상황에 맞춰 유연하게 대응하는 개발자가 되자.
-                </dd>
-              </div>
-            </dl>
-          </header>
-          <div class="hl">
-            <section>
-              <div class="hl-k">
-                <span class="tag">실기기</span>
-                <h4>실기기에서만 드러난 문제</h4>
-              </div>
-              <ul class="pts">
-                <li>
-                  터치스크린 실기기에서 네이티브 가상 키보드가 뜨지 않는 문제를
-                  직접 발견
-                </li>
-                <li class="res">
-                  React 가상 키보드 컴포넌트를 직접 구현해 해결
-                </li>
-              </ul>
-            </section>
-            <section>
-              <div class="hl-k">
-                <span class="tag">인증</span>
-                <h4>웹과 네이티브를 잇는 토큰 인증</h4>
-              </div>
-              <ul class="pts">
-                <li>macOS(Swift) WKWebView 기반 학생용 키오스크 앱 개발</li>
-                <li class="res">
-                  네이티브 로그인 토큰을 웹뷰에 주입해 토큰 기반 인증 연동
-                </li>
-              </ul>
-            </section>
-            <section>
-              <div class="hl-k">
-                <span class="tag">기획 참여</span>
-                <h4>비어 있던 기획 채우기</h4>
-              </div>
-              <ul class="pts">
-                <li>
-                  화면설계서에 없던 랭킹 동점 규칙, 노출 개수, 대시보드 UI를
-                  직접 설계해 제안
-                </li>
-                <li class="res">
-                  기획에 반영, 학생 관리 대시보드를 포함한 교사용 관리자 웹 개발
-                </li>
-              </ul>
-            </section>
-          </div>
-        </article>
-
-        <!-- 그 밖에 -->
-        <div class="etc">
-          <h3 class="etc-title">그 밖에</h3>
-          <article class="etc-item">
-            <div class="etc-k">
-              <b>인도네시아 대학 블록체인 학생증</b>
-              <span>2025.08, TF (FE 1, BE 2)</span>
-              <a
-                href="https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03493206642399176"
-                target="_blank"
-                rel="noopener"
-                >관련 기사</a
+          <!-- Memble -->
+          <details class="job" id="memble">
+            <summary>
+              <span class="job-k">
+                <b class="job-t">Memble 앱과 Backspace 관리자 웹</b>
+                <span class="job-m"
+                  >2024.08 ~ 2025.12, React Native (iOS, Android), React</span
+                >
+              </span>
+              <span class="job-r"
+                >React Native 앱을 <b>1년 넘게 운영</b>하며 스토어 배포까지 담당,
+                개선안 <b>45건 이상</b>을 스스로 찾아 약 60% 반영</span
               >
+              <span class="job-tags"
+                ><i>앱 운영과 배포</i><i>렌더링 성능</i><i>공통 컴포넌트</i></span
+              >
+              <span class="job-x" aria-hidden="true"></span>
+            </summary>
+            <div class="job-body">
+              <div class="job-main">
+                <ul class="pts">
+                  <li>
+                    단일 앱을 오너별 공간(스페이스)으로 나누는 '앱 속 앱' 구조를
+                    설계하고 마이그레이션을 단독 수행, 스페이스 4개 이상 운영
+                  </li>
+                  <li>
+                    진입 지연을 Reactotron과 React Native DevTools로 측정해,
+                    API가 아닌 렌더링(BlurView)이 원인임을 찾아 개선
+                  </li>
+                  <li>
+                    React Native 0.74 → 0.78 업그레이드로 iOS 18 SDK에 대응하고
+                    호환 오류 약 6건 수정
+                  </li>
+                  <li>
+                    관리자 서비스(Backspace)용 공통 컴포넌트 약 17개를 npm
+                    pack(tgz)으로 패키지화해 적용
+                  </li>
+                  <li class="res">
+                    UX 라이팅과 바텀시트 공통 컴포넌트 규칙을 유관 부서와 세워,
+                    화면마다 반복되던 논의를 줄임
+                  </li>
+                </ul>
+              </div>
             </div>
-            <ul class="pts">
-              <li>
-                모바일 학생증, NFC 신원 인증 웹의 UI 디자인부터 구현, API 연동,
-                배포까지 프론트엔드 단독 수행
-              </li>
-              <li>회원가입, 발급, 검증, 재발급 등 단계별 접속 화면 분기</li>
-              <li>
-                기획/디자인 인력이 없는 TF에서 Slack 캔버스로 API 명세 공유
-                창구를 만들고 QA 진행 주도
-              </li>
-              <li class="res">
-                인도네시아 34개 대학, 약 36만 명 대상 출시, 한국 DID 기술의 해외
-                국가 단위 고등교육 첫 적용 사례
-              </li>
-            </ul>
-          </article>
-          <article class="etc-item">
-            <div class="etc-k">
-              <b>관리자 공통 컴포넌트 패키지</b>
-              <span>B2B2C 관리자 서비스</span>
+          </details>
+
+          <!-- 키오스크 -->
+          <details class="job" id="kiosk">
+            <summary>
+              <span class="job-k">
+                <b class="job-t">광주과학고 AI 키오스크</b>
+                <span class="job-m"
+                  >2025.11 ~ 2025.12, macOS(Swift) WKWebView + React</span
+                >
+              </span>
+              <span class="job-r"
+                >처음 접한 Swift 환경에서 키오스크 앱, 웹뷰, 교사용 관리자 웹
+                MVP를 <b>3주 안에</b> 배포</span
+              >
+              <span class="job-tags"
+                ><i>네이티브 연동</i><i>실기기 검증</i><i>관리자 웹</i></span
+              >
+              <span class="job-x" aria-hidden="true"></span>
+            </summary>
+            <div class="job-body">
+              <div class="job-main">
+                <ul class="pts">
+                  <li>
+                    네이티브 앱의 로그인 토큰을 WKUserScript로 웹뷰에 주입해
+                    재로그인 없는 토큰 기반 인증 흐름 구현
+                  </li>
+                  <li>
+                    터치스크린 실기기에서만 네이티브 키보드가 뜨지 않는 문제를
+                    직접 찾아 React 가상 키보드 컴포넌트로 해결
+                  </li>
+                  <li>
+                    기획에 없던 랭킹 동점 규칙, 노출 개수, 대시보드 UI를 직접
+                    설계해 제안하고 서버팀과 API 기준을 맞춤
+                  </li>
+                  <li class="res">
+                    제안한 규칙과 화면이 기획에 반영되어, 학생 관리 대시보드를
+                    포함한 교사용 관리자 웹 개발
+                  </li>
+                </ul>
+              </div>
             </div>
-            <ul class="pts">
-              <li>
-                관리자 서비스용 공통 컴포넌트 약 17개 개발, npm pack으로
-                패키지화
-              </li>
-              <li class="res">실제 관리자 서비스(백스페이스) 개발에 적용</li>
-            </ul>
-          </article>
+          </details>
+
+          <!-- 학생증 -->
+          <details class="job" id="ibc">
+            <summary>
+              <span class="job-k">
+                <b class="job-t">인도네시아 대학 블록체인 학생증</b>
+                <span class="job-m">2025.08, TF (FE 1, BE 2), React</span>
+              </span>
+              <span class="job-r"
+                >프론트엔드 <b>단독 개발</b>로 인도네시아 34개 대학,
+                <b>약 36만 명</b> 대상 출시</span
+              >
+              <span class="job-tags"><i>유저플로우 설계</i><i>토큰 기반 인증</i></span>
+              <span class="job-x" aria-hidden="true"></span>
+            </summary>
+            <div class="job-body">
+              <div class="job-main">
+                <ul class="pts">
+                  <li>
+                    기획자와 디자이너가 없는 TF에서 모바일 학생증과 NFC 신원 인증
+                    웹의 UI를 직접 디자인하고 구현
+                  </li>
+                  <li>
+                    회원가입, 발급, 검증, 재발급 등 단계별 유저플로우를 설계하고
+                    REST API와 토큰 기반 인증 연동
+                  </li>
+                  <li>
+                    Slack 캔버스로 API 명세 공유 창구를 만들고, 테스트 계정과
+                    NFC 카드, 테스트 문서를 준비해 QA 주도
+                  </li>
+                  <li class="res">
+                    한국 DID 기술의 해외 국가 단위 고등교육 첫 적용 사례
+                  </li>
+                </ul>
+                <p class="job-links">
+                  <a
+                    href="https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03493206642399176"
+                    target="_blank"
+                    rel="noopener"
+                    >관련 기사</a
+                  >
+                </p>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -1483,8 +1408,8 @@
                 </div>
               </div>
               <p class="tl-sub">지금까지의 방식을 모두 적용한 프로젝트</p>
-              <p class="tl-stack">React, MQTT, Leaflet, Zustand, Express</p>
-              <div class="dur dur-live"><b>진행중 (MVP 배포 완료)</b></div>
+              <p class="tl-stack">React, TypeScript, MQTT, Leaflet, Zustand, Express</p>
+              <div class="dur dur-live"><b>진행 중 (MVP, 따라가기, 하늘 모드, 예상 노선 배포)</b></div>
               <ul class="pts">
                 <li>
                   기획서(PLAN.md)를 기준 문서로 두고, 바뀐 결정은 날짜와 이유를
@@ -1494,7 +1419,10 @@
                   서버는 AI에게 맡기고 아침에 작업 보고서(HANDOFF)로 확인,
                   프론트엔드는 직접 단계별로 확인하며 개발
                 </li>
-                <li>순수 함수는 테스트와 CI로 검증</li>
+                <li>
+                  단위 테스트 240개(shared 21, server 91, web 128)와 CI로 AI가
+                  만든 코드를 검증
+                </li>
               </ul>
               <p class="tl-more"><a href="#flight">메인 사례 다시 보기</a></p>
             </div>

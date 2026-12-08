@@ -81,7 +81,11 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
   });
   wrap.addEventListener('click', (e) => {
     const a = annAt(e);
-    if (a) document.getElementById(a.dataset.target)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (a) {
+      const el = document.getElementById(a.dataset.target);
+      if (el?.tagName === 'DETAILS') el.open = true;
+      el?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
   });
 
   let visible = true;
@@ -293,4 +297,18 @@ if (matchMedia('(hover: none)').matches) {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
   }, { threshold: 1, rootMargin: '0px 0px -15% 0px' });
   marks.forEach((m) => io.observe(m));
+})();
+
+/* ---------------- 8. 회사 경험 펼치기: 링크로 들어오면 해당 항목을 열어 둠 ---------------- */
+(() => {
+  const openById = (id) => {
+    const el = id && document.getElementById(id);
+    if (el?.tagName === 'DETAILS') el.open = true;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a) openById(decodeURIComponent(a.getAttribute('href').slice(1)));
+  });
+  addEventListener('hashchange', () => openById(decodeURIComponent(location.hash.slice(1))));
+  openById(decodeURIComponent(location.hash.slice(1)));
 })();
