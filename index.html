@@ -18,7 +18,10 @@
       content="같은 화면, 다른 것을 봅니다. 실시간 지도 서비스와 React Native 앱 운영, 페스티벌 현장 경험"
     />
     <!-- ✏️ 배포 주소가 바뀌면 아래 두 줄의 주소도 함께 바꿔 주세요 (미리보기 이미지는 절대 주소여야 해요) -->
-    <meta property="og:url" content="https://jin-dooly.github.io/Portfolio/clabil/" />
+    <meta
+      property="og:url"
+      content="https://jin-dooly.github.io/Portfolio/clabil/"
+    />
     <meta
       property="og:image"
       content="https://jin-dooly.github.io/Portfolio/assets/og.png"
@@ -29,11 +32,10 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%233285e0' stroke-width='3.5'/%3E%3Cpath d='M20 20l8 8' stroke='%233285e0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -198,12 +200,12 @@
               </p>
               <div
                 class="box"
-                style="left: 12px; right: 12px; bottom: 12px; height: 58px"
+                style="left: 12px; right: 12px; bottom: 30px; height: 58px"
               ></div>
               <p
                 class="ann"
                 data-target="umf"
-                style="left: 18px; bottom: 76px; width: 200px"
+                style="left: 18px; bottom: 94px; width: 200px"
               >
                 관객이 직원용 버튼을 눌렀던 1건
               </p>
@@ -249,7 +251,7 @@
           <b>운영 중인 앱을 멈추지 않고 바꿉니다</b>
           <p>
             앱 다운로드가 10배로 느는 동안, React Native 앱을 1년 넘게 운영하며
-            기능 개발 및 유지보수 했습니다.
+            기능 개발 및 유지보수했습니다.
           </p>
           <a class="go" href="#memble"
             >Memble React Native 앱<span aria-hidden="true">↓</span></a
@@ -328,10 +330,8 @@
             </p>
             <p class="stack">
               <span class="hl-mark"
-                >React, TypeScript, Vite, Leaflet, Zustand, MQTT(mqtt.js,
-                Aedes), Express, Turborepo, Vitest, GitHub Actions, Vercel,
-                Render</span
-              >
+                >React, TypeScript, Vite, Leaflet, Zustand, MQTT(mqtt.js)</span
+              >, <span>Turborepo, Vitest, GitHub Actions, Vercel, Render</span>
             </p>
 
             <dl class="impact">
@@ -390,7 +390,7 @@
           <ol class="rail" aria-hidden="true">
             <li data-step="1">왜 만들었나</li>
             <li data-step="2">끊긴 데이터</li>
-            <li data-step="3">직접 바꾼 판단</li>
+            <li data-step="3">AI의 설계를 캐묻다</li>
             <li data-step="4">그 외 주요 구현</li>
             <li data-step="5">돌아보며</li>
           </ol>
@@ -403,8 +403,8 @@
                 보일까?"
               </p>
               <p>
-                하늘을 올려다보다 생기는 이 궁금증에, 설치 없이 링크 하나로 바로
-                답하고 싶었습니다. 그래서 내 위치 기준으로 주변 비행기를 지도에
+                하늘을 올려다보다 생기는 이 궁금증을 실시간으로 확인하고
+                싶었습니다. 그래서 내 위치 기준으로 주변 비행기를 지도에
                 보여주고, 폰을 들면 어느 방향을 봐야 하는지 알려주는 서비스를
                 만들었습니다.
               </p>
@@ -418,46 +418,34 @@
                 <table class="map-table">
                   <thead>
                     <tr>
-                      <th scope="col">이 프로젝트</th>
                       <th scope="col">관제 플랫폼에서는</th>
+                      <th scope="col">이 프로젝트</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>비행기 여러 대를 지도에 실시간 표시</td>
-                      <td>다중 모빌리티 위치·상태 시각화</td>
+                      <td>다중 기체 위치·상태 시각화</td>
+                      <td>여러 대를 지도에 실시간 표시</td>
                     </tr>
                     <tr>
-                      <td>0.1도 격자별 MQTT 토픽 구독</td>
-                      <td>운행 구역별 데이터 구독</td>
+                      <td>구역별 데이터 구독</td>
+                      <td>격자별 MQTT 토픽 구독</td>
                     </tr>
                     <tr>
+                      <td>열자마자 마지막 상태 표시</td>
                       <td>retained 메시지</td>
-                      <td>화면을 연 즉시 마지막 상태 표시</td>
                     </tr>
                     <tr>
+                      <td>특정 기체 추적</td>
                       <td>따라가기</td>
-                      <td>특정 기체 추적·모니터링</td>
                     </tr>
                     <tr>
+                      <td>통신 두절, 상태 불확실 표시</td>
                       <td>신호 끊김, 예측 상한, 착륙 판단</td>
-                      <td>통신 두절, 상태 불확실, 임무 종료 표시</td>
                     </tr>
                     <tr>
-                      <td>고도별 아이콘 색과 범례</td>
-                      <td>기체 상태별 색 구분</td>
-                    </tr>
-                    <tr>
-                      <td>예상 노선 "확인 안 됨" 표시</td>
-                      <td>확인되지 않은 임무 정보 구분</td>
-                    </tr>
-                    <tr>
-                      <td>두 소스 번갈아 호출, 자동 전환, 백오프</td>
                       <td>데이터 소스 장애 대응</td>
-                    </tr>
-                    <tr>
-                      <td>숨긴 탭의 구독 잠시 해제</td>
-                      <td>보지 않는 화면의 데이터 구독 정리</td>
+                      <td>소스 자동 전환, 백오프</td>
                     </tr>
                   </tbody>
                 </table>
@@ -467,9 +455,9 @@
             <section class="leg" data-leg="2">
               <h3>끊긴 데이터를 보여 주는 법</h3>
               <p>
-                관제 화면에서 가장 위험한 건 끊긴 대상을 살아 있는 것처럼 보여
-                주는 것입니다. 데이터가 오는 사이, 데이터가 끊긴 뒤, 끝내 오지
-                않을 때를 나눠 데이터, UI, 기획으로 풀었습니다.
+                6초마다 순간이동하는 비행기는 관제 화면이라고 하기 어렵습니다.
+                데이터가 오는 사이를 잇는 것부터 시작해, 끊긴 뒤와 끝내 오지
+                않을 때까지 데이터, UI, 기획으로 풀었습니다.
               </p>
 
               <figure class="demo" data-demo>
@@ -488,7 +476,7 @@
                     <canvas
                       data-mode="raw"
                       width="560"
-                      height="300"
+                      height="160"
                       aria-label="받은 위치에만 비행기를 그리는 애니메이션. 6초마다 순간이동함"
                     ></canvas>
                   </div>
@@ -497,7 +485,7 @@
                     <canvas
                       data-mode="interp"
                       width="560"
-                      height="300"
+                      height="160"
                       aria-label="예측으로 위치를 이어 그리는 애니메이션. 끊김 없이 움직임"
                     ></canvas>
                   </div>
@@ -542,7 +530,10 @@
                   <dl>
                     <div>
                       <dt>문제</dt>
-                      <dd>상한에서 딱 멈추면 화면이 뚝 끊겨 보였습니다.</dd>
+                      <dd>
+                        데이터가 끊겨 예측을 멈추는 순간(최대 30초) 비행기가 딱
+                        멈춰 화면이 뚝 끊겨 보였습니다.
+                      </dd>
                     </div>
                     <div>
                       <dt>한 일</dt>
@@ -615,84 +606,119 @@
             </section>
 
             <section class="leg" data-leg="3">
-              <h3>직접 바꾼 판단</h3>
-              <p>
-                AI(Claude Code)에게는 대안과 장단점만 받고, 결정은 직접 내려
-                기획서에 기록했습니다. 결정을 바꾼 이유는 모두 직접 써 보며
-                확인한 문제였습니다.
-              </p>
+              <h3>AI의 설계를 캐묻다</h3>
 
-              <ol class="log">
-                <li>
-                  <time>11.08</time>
-                  <div>
-                    <h4>기본 위치를 송파구에서 인천공항으로</h4>
-                    <p>
-                      위치 권한을 거절한 사람은 빈 지도를 보게 되는 문제.
-                      비행기가 가장 많이 지나는 곳으로 바꿔, 누가 열어도
-                      움직이는 비행기를 보게 했습니다.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <time>11.09</time>
-                  <div>
-                    <h4>격자마다 조회하던 방식을 지역 통째 조회로</h4>
-                    <p>
-                      보는 사람이 늘수록 외부 요청이 늘어 호출 제한(429)에
-                      걸렸습니다. 한반도를 한 번 조회해 격자마다 나눠 발행하도록
-                      바꿔, 요청 수가 사용자 수와 상관없게 만들었습니다.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <time>11.09</time>
-                  <div>
-                    <h4>따라가기 조회 간격 5초 → 10초 → 다시 5초</h4>
-                    <p>
-                      끊김을 줄이려고 늘렸지만, 선회 중 예측 오차가 약 4배 커져
-                      10초마다 화면이 옆으로 끌렸습니다. 직접 따라가 보며
-                      확인하고 되돌렸습니다.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <time>11.09</time>
-                  <div>
-                    <h4>착륙 화면을 경고에서 탑승권 카드로</h4>
-                    <p>
-                      따라가던 비행기가 착륙하면 경고처럼 보이는 종료 화면이
-                      떴습니다. 여정을 마무리하는 순간으로 보이도록 출발 → 도착
-                      공항, 함께한 시간, 함께 이동한 거리, 최고 고도를 담은
-                      탑승권 카드로 바꿨습니다.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <time>11.14</time>
-                  <div>
-                    <h4>한 소스만 부르던 방식을 두 소스 번갈아 부르기로</h4>
-                    <p>
-                      서버 로그를 보니 한 소스를 5초마다 부르면 1분에 앞의
-                      3~4번만 성공했습니다. 요청마다 두 소스를 번갈아 먼저 불러
-                      소스마다 1분에 6번으로 줄이고, API 키로 IP가 아닌 키
-                      기준으로 제한을 받게 했습니다.
-                    </p>
-                  </div>
-                </li>
-                <li>
-                  <time>12.01</time>
-                  <div>
-                    <h4>맞지 않는 예상 노선을 숨기지 않고 "확인 안 됨"으로</h4>
-                    <p>
-                      편명으로 찾은 노선이 지금 위치, 방향과 맞지 않을 때 숨기면
-                      "정보 없음"과 구분되지 않았습니다. 점선과 "확인 안 됨"으로
-                      보여 주고, 국내 항공사 위주 14편을 직접 확인해 13편이
-                      맞는 것을 확인했습니다.
-                    </p>
-                  </div>
-                </li>
-              </ol>
+              <div class="catch">
+                <p class="catch-t">
+                  테스트는 모두 통과했는데, 브라우저에서는 앱이 열리자마자
+                  멈췄습니다
+                </p>
+                <p class="catch-feature">
+                  <b>배경 설명</b>
+                  PC에서 탭을 열어만 두고 보지 않는 사람이 외부 API 호출 한도를
+                  쓰지 않도록, 탭이 3분 넘게 숨겨지면 비행기 데이터 구독을 잠시
+                  풀고, 다시 보면 바로 이어받는 기능 구현 중이었습니다.
+                </p>
+
+                <div class="catch-grid">
+                  <ol class="catch-steps">
+                    <li>
+                      <b>AI의 첫 설계</b>
+                      <p>
+                        테스트에서 3분을 기다리지 않으려면 타이머를 가짜로 바꿔
+                        끼울 수 있어야 한다고 보고, 타이머를 인자로 주입받도록
+                        설계. 테스트 외에는 기본값으로 진짜
+                        <code>setTimeout</code>을 객체에 담아 씀
+                      </p>
+                      <figure class="catch-code step-code">
+                        <pre><code>export const createHiddenPause = ({
+  ...,
+<span class="cc-hl">  timers = { setTimeout, clearTimeout }, // 기본값은 전역 함수</span>
+}) =&gt; {
+  // ...
+<span class="cc-hl">  timer = timers.setTimeout(() =&gt; { ... }, delayMs);</span>
+};</code></pre>
+                      </figure>
+                    </li>
+                    <li>
+                      <b>문제</b>
+                      <p>
+                        Vitest는 모두 통과했지만, 브라우저는 열자마자
+                        <code>Illegal invocation</code>으로 오류 화면이 뜸
+                      </p>
+                    </li>
+                    <li>
+                      <b>AI의 1차 수정</b>
+                      <p>
+                        객체에서 꺼내 부른 <code>timers.setTimeout()</code>의
+                        <code>this</code>가 window가 아니어서 브라우저는 막고
+                        Node는 막지 않음. AI는 화살표 함수로 감싸 고치고 "실제
+                        브라우저에서 확인했다"고 보고함
+                      </p>
+                      <figure class="catch-code step-code">
+                        <pre><code>timers = {
+<span class="cc-hl">  setTimeout: (fn, ms) =&gt; setTimeout(fn, ms),</span>
+<span class="cc-hl">  clearTimeout: (id) =&gt; clearTimeout(id),</span>
+}
+<span class="cc-c">// 화살표 함수 안에서 그냥 부르므로 this 문제가 없음</span>
+<span class="cc-c">// 하지만 코드가 복잡해져 유지보수 부담과 2차 실수 가능성이 커짐</span></code></pre>
+                      </figure>
+                    </li>
+                    <li class="is-key">
+                      <b>캐물은 질문</b>
+                      <div class="catch-qa">
+                        <q>브라우저에서 확인한 방법은?</q>
+                        <p>
+                          AI의 테스트 방법이 의심스러울 땐 되물어 확인하며 다시
+                          검증함. 탭을 실제로 숨긴 게 아니라 브라우저 콘솔에서
+                          숨김 상태를 흉내 낸 것이었음
+                        </p>
+                      </div>
+                      <div class="catch-qa">
+                        <q>테스트하려면 꼭 주입받아야 하나?</q>
+                        <p>
+                          테스트를 위해 코드가 복잡해지는 것을 경계해 타이머
+                          주입의 필요성을 물었고, Vitest 가짜 타이머가 전역을
+                          대체해 주입이 불필요하며 실제로 쓰는 테스트도 없음을
+                          확인. AI가 설계 실수를 인정함
+                        </p>
+                      </div>
+                    </li>
+                    <li>
+                      <b>수정</b>
+                      <p>
+                        쓰이지 않는 주입 경로를 지워 같은 실수가 생길 자리를
+                        없앰. 테스트 6개 그대로 통과, 실제 브라우저에서 오류 0건
+                        다시 확인
+                      </p>
+                      <figure class="catch-code step-code">
+                        <pre><code>export const createHiddenPause = ({
+  ...,
+<span class="cc-del">- timers = { setTimeout, clearTimeout },</span>
+}) =&gt; {
+  let timer: ReturnType&lt;typeof setTimeout&gt; | null = null;
+  // ...
+<span class="cc-add">+ timer = setTimeout(() =&gt; { timer = null; setPaused(true); }, delayMs);</span>
+};
+<span class="cc-c">// 테스트는 vi.useFakeTimers()가 전역 setTimeout을 바꿔 끼움</span></code></pre>
+                      </figure>
+                    </li>
+                  </ol>
+                </div>
+
+                <p class="catch-learn">
+                  이외에도 어떻게 확인했는지, 정말 필요한 코드인지를 물으며
+                  AI의 작업을 검증하는 습관을 들이고 있습니다.<br />
+                  <b
+                    >AI가 빠르게 만들어 줄수록, "왜"를 묻고 설계를 검증하며
+                    책임지는 건 제 몫이라는 걸 느꼈습니다.</b
+                  >
+                </p>
+                <p class="catch-til">
+                  <span>이때 정리한 개념</span><i>this 바인딩</i
+                  ><i>섀도잉과 TDZ</i><i>Vitest 가짜 타이머</i>
+                </p>
+              </div>
             </section>
 
             <section class="leg" data-leg="4">
@@ -708,37 +734,18 @@
                   </p>
                 </div>
                 <div>
-                  <h4>고도별 아이콘 색과 범례</h4>
-                  <p>
-                    이착륙 주황, 저고도 황토, 중고도 초록, 순항 보라. 파란색은
-                    선택과 내 위치에 쓰여 겹치지 않게 뺌. 범례는 폰에서 접히는
-                    "고도" 버튼과 카드 고도 칸의 색 점 두 곳에 둠
-                  </p>
-                </div>
-                <div>
-                  <h4>예상 노선</h4>
-                  <p>
-                    편명으로 출발지 → 도착지와 진행 막대를 카드에 표시. 한 번
-                    묻고 끝나는 조회라 MQTT 대신 HTTP로 받고, 서버가 편명별로
-                    캐시(찾음 6시간, 없음 1시간)해 외부 요청은 1분 60번까지만
-                  </p>
-                </div>
-                <div>
                   <h4>숨긴 탭의 구독 잠시 해제</h4>
                   <p>
-                    탭이 3분 넘게 숨겨지면 격자 구독만 풀어, 열어만 둔 탭이 서버
-                    폴링과 외부 호출을 붙잡지 않게 함. 따라가기 구독은 착륙
-                    오판을 막으려고 유지
+                    탭이 3분 넘게 숨겨지면 격자 구독만 풀어, 열어만 둔 탭이 외부
+                    호출 한도를 쓰지 않게 함. MQTT 연결 및 따라가기 구독은 유지
                   </p>
                 </div>
                 <div>
                   <h4>소수점 픽셀 카메라 (따라가기)</h4>
                   <p>
-                    비행기는 1초에 약 2px 움직이는데, 지도를 정수 픽셀로만
-                    옮기면 0.5초 멈췄다가 1px 툭 움직이는 문제. setView → 정수
-                    픽셀 panBy → 소수점 픽셀 이동(Leaflet 내부 _rawPanBy)으로
-                    바꿔 0.1초마다 약 0.18px씩 매끄럽게 이동, 비행기는 화면
-                    가운데에 고정
+                    비행기는 1초에 약 2px씩 조금 움직이는데 지도는 1px 단위로만
+                    움직여 계단처럼 끊김. Leaflet 내부 함수로 소수점 픽셀까지
+                    옮기게 바꿔 0.1초마다 부드럽게 따라감
                   </p>
                 </div>
                 <div>
@@ -752,21 +759,19 @@
                 <div>
                   <h4>하늘 모드: 기기 센서와 권한</h4>
                   <p>
-                    폰이 향한 방위를 iOS는 webkitCompassHeading, Android는 북쪽
-                    기준 절대 방향 센서 값으로 계산. iOS 센서 권한은 "센서 켜고
-                    시작하기" 버튼 클릭 안에서 요청. 거부·미지원이거나 3초 안에
-                    나침반 값이 없으면 끌어서 둘러보기로 전환, 기기별 켜는
-                    방법과 다시 시도 안내
+                    폰 방향을 OS마다 다른 센서로 읽어 같은 화면을 보여 줌.
+                    센서를 못 쓰는 경우(권한 거부, 미지원, 3초간 응답 없음)에도
+                    끌어서 둘러보기로 바꾸고 다시 켜는 방법을 안내해 화면이
+                    멈추지 않게 함
                   </p>
                 </div>
                 <div>
                   <h4>코드 분할과 캐시</h4>
                   <p>
-                    하늘 모드와 따라가기 화면은 필요할 때 로드(첫 화면 3초 뒤
-                    미리 받음), 라이브러리는 react, map, mqtt, vendor 파일로
-                    분리. 한 파일 776KB → 우리 코드 49KB(gzip 16.5KB). 우리
-                    코드만 바뀐 배포에서는 재방문 브라우저가 라이브러리를
-                    캐시에서 사용
+                    한 파일 776KB였던 번들을 쪼개 우리 코드만 49KB(gzip
+                    16.5KB)로 줄임. 하늘 모드와 따라가기는 필요할 때 불러오되 첫
+                    화면 3초 뒤 미리 받아 두고, 라이브러리는 따로 분리해 다시
+                    방문하면 캐시에서 씀
                   </p>
                 </div>
                 <div>
@@ -834,8 +839,9 @@
                   <span class="plan-state is-now">확인 중</span>
                   <b>호출 제한 대응 효과</b>
                   <p>
-                    두 소스 번갈아 부르기, API 키, 숨긴 탭 구독 해제가 실제로
-                    429를 줄였는지 배포 서버 로그로 확인
+                    두 소스 번갈아 부르기, API 키, 숨긴 탭 구독 해제로 외부
+                    API의 호출 제한(429 오류)이 실제로 줄었는지 배포 서버 로그로
+                    확인
                   </p>
                 </li>
                 <li>
@@ -847,19 +853,11 @@
                   </p>
                 </li>
                 <li>
-                  <span class="plan-state">검토</span>
-                  <b>지연과 도착 예정 시각</b>
-                  <p>
-                    공항 운항정보 API로 한국 공항 편의 노선을 확인하고 지연,
-                    도착 예정 시각을 붙일지 검토
-                  </p>
-                </li>
-                <li>
                   <span class="plan-state">고민 중</span>
                   <b>첫 접속 대기</b>
                   <p>
-                    낮에는 10분마다 서버를 깨워 두지만, 새벽 첫 접속에 1분 가까이
-                    걸리는 동안 기다리는 시간을 보여 주는 방식 고민 중
+                    낮에는 10분마다 서버를 깨워 두지만, 새벽 첫 접속에 1분
+                    가까이 걸리는 동안 기다리는 시간을 보여 주는 방식 고민 중
                   </p>
                 </li>
               </ul>
@@ -873,10 +871,10 @@
         <h2 id="work-title" class="sec-title">이큐비알홀딩스에서</h2>
         <p class="sec-sub">
           <b>2024.08 ~ 2026.01</b><br />
-          <span>
-            UX/UI Developer 팀 프론트엔드 개발자<br />
-            블록체인 기반 React Native 앱과 관리자 웹, 키오스크를 만들고
-            운영했습니다. 항목을 누르면 자세한 내용이 펼쳐집니다.</span
+          <span
+            >UX/UI Developer 팀 프론트엔드 개발자<br />
+            블록체인 기반 React Native 앱, 관리자 웹, 키오스크를 만들고
+            운영했습니다.</span
           >
         </p>
 
@@ -886,13 +884,17 @@
             <summary>
               <span class="job-k">
                 <b class="job-t">UMF KOREA 2025 블록체인 입장권</b>
-                <span class="job-m">2025.09, Memble 앱 초대권 기능, 현장 상주</span>
+                <span class="job-m"
+                  >2025.09<br />Memble 앱 초대권 기능, 현장 상주</span
+                >
               </span>
               <span class="job-r"
                 >네트워크가 불안정한 페스티벌 현장에서 <b>300명 이상</b>이 장애
                 없이 입장, 운영 책임자에게 <b>차년도 협업 제안</b></span
               >
-              <span class="job-tags"><i>현장 관찰</i><i>불안정한 네트워크 대응</i></span>
+              <span class="job-tags"
+                ><i>현장 관찰</i><i>불안정한 네트워크 대응</i></span
+              >
               <span class="job-x" aria-hidden="true"></span>
             </summary>
             <div class="job-body">
@@ -942,15 +944,17 @@
               <span class="job-k">
                 <b class="job-t">Memble 앱과 Backspace 관리자 웹</b>
                 <span class="job-m"
-                  >2024.08 ~ 2025.12, React Native (iOS, Android), React</span
+                  >2024.08 ~ 2025.12<br />React Native (iOS, Android),
+                  React</span
                 >
               </span>
               <span class="job-r"
-                >React Native 앱을 <b>1년 넘게 운영</b>하며 스토어 배포까지 담당,
-                개선안 <b>45건 이상</b>을 스스로 찾아 약 60% 반영</span
+                >React Native 앱을 <b>1년 넘게 운영</b>하며 스토어 배포까지
+                담당, 개선안 <b>45건 이상</b>을 스스로 찾아 약 60% 반영</span
               >
               <span class="job-tags"
-                ><i>앱 운영과 배포</i><i>렌더링 성능</i><i>공통 컴포넌트</i></span
+                ><i>앱 운영과 배포</i><i>렌더링 성능</i
+                ><i>공통 컴포넌트</i></span
               >
               <span class="job-x" aria-hidden="true"></span>
             </summary>
@@ -988,7 +992,7 @@
               <span class="job-k">
                 <b class="job-t">광주과학고 AI 키오스크</b>
                 <span class="job-m"
-                  >2025.11 ~ 2025.12, macOS(Swift) WKWebView + React</span
+                  >2025.11 ~ 2025.12<br />macOS(Swift) WKWebView + React</span
                 >
               </span>
               <span class="job-r"
@@ -1029,21 +1033,23 @@
             <summary>
               <span class="job-k">
                 <b class="job-t">인도네시아 대학 블록체인 학생증</b>
-                <span class="job-m">2025.08, TF (FE 1, BE 2), React</span>
+                <span class="job-m">2025.08<br />TF (FE 1, BE 2), React</span>
               </span>
               <span class="job-r"
                 >프론트엔드 <b>단독 개발</b>로 인도네시아 34개 대학,
                 <b>약 36만 명</b> 대상 출시</span
               >
-              <span class="job-tags"><i>유저플로우 설계</i><i>토큰 기반 인증</i></span>
+              <span class="job-tags"
+                ><i>유저플로우 설계</i><i>토큰 기반 인증</i></span
+              >
               <span class="job-x" aria-hidden="true"></span>
             </summary>
             <div class="job-body">
               <div class="job-main">
                 <ul class="pts">
                   <li>
-                    기획자와 디자이너가 없는 TF에서 모바일 학생증과 NFC 신원 인증
-                    웹의 UI를 직접 디자인하고 구현
+                    기획자와 디자이너가 없는 TF에서 모바일 학생증과 NFC 신원
+                    인증 웹의 UI를 직접 디자인하고 구현
                   </li>
                   <li>
                     회원가입, 발급, 검증, 재발급 등 단계별 유저플로우를 설계하고
@@ -1408,8 +1414,12 @@
                 </div>
               </div>
               <p class="tl-sub">지금까지의 방식을 모두 적용한 프로젝트</p>
-              <p class="tl-stack">React, TypeScript, MQTT, Leaflet, Zustand, Express</p>
-              <div class="dur dur-live"><b>진행 중 (MVP, 따라가기, 하늘 모드, 예상 노선 배포)</b></div>
+              <p class="tl-stack">
+                React, TypeScript, MQTT, Leaflet, Zustand, Express
+              </p>
+              <div class="dur dur-live">
+                <b>진행 중 (MVP, 따라가기, 하늘 모드, 예상 노선 배포)</b>
+              </div>
               <ul class="pts">
                 <li>
                   기획서(PLAN.md)를 기준 문서로 두고, 바뀐 결정은 날짜와 이유를

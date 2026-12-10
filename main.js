@@ -16,10 +16,13 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
   if (!wrap || !stage) return;
 
   const W = 720, H = 650, R = 120;
+  // 그림만 살짝 작게(메모 글씨 크기는 CSS에서 그대로 유지). style.css의 --stage-k와 같은 값
+  const K = 0.93;
   let scale = 1;
   const fit = () => {
-    scale = Math.min(1, wrap.clientWidth / W);
+    scale = Math.min(1, wrap.clientWidth / W) * K;
     stage.style.transform = `scale(${scale})`;
+    stage.style.left = wrap.clientWidth - W * scale + 'px'; // 원래처럼 오른쪽에 붙임
     wrap.style.height = H * scale + 'px';
   };
   fit();
@@ -62,6 +65,10 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
 
   // 돋보기 안에 보이는 메모를 누르면 해당 사례로 이동
   const anns = [...seen.querySelectorAll('.ann[data-target]')];
+  // 메모 상자를 글씨에 맞게 줄임: 원래 너비는 최대 너비로만 쓰고, 짧은 글은 글씨만큼만
+  seen.querySelectorAll('.ann').forEach((a) => {
+    if (a.style.width) { a.style.maxWidth = a.style.width; a.style.width = 'fit-content'; }
+  });
   const annAt = (e) => {
     const r = stage.getBoundingClientRect();
     const cx = r.left + x * scale, cy = r.top + y * scale;
@@ -150,7 +157,7 @@ document.querySelectorAll('[data-manifest]').forEach((m) => {
 
 /* ---------------- 4. 보간 데모: 같은 데이터를 두 방식으로 나란히 ---------------- */
 document.querySelectorAll('[data-demo]').forEach((root) => {
-  const W = 560, H = 300, DPR = Math.min(2, devicePixelRatio || 1);
+  const W = 560, H = 160, DPR = Math.min(2, devicePixelRatio || 1);
   const panes = [...root.querySelectorAll('canvas[data-mode]')].map((canvas) => {
     canvas.width = W * DPR; canvas.height = H * DPR;
     const ctx = canvas.getContext('2d'); ctx.scale(DPR, DPR);
