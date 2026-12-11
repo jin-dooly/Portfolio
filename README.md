@@ -28,6 +28,7 @@
 | `main` | https://jin-dooly.github.io/Portfolio/ (기본 버전, 회사 이름 없음) |
 | `site/clabil` | https://jin-dooly.github.io/Portfolio/clabil/ |
 | `site/weflow` | https://jin-dooly.github.io/Portfolio/weflow/ |
+| `site/lens` | https://jin-dooly.github.io/Portfolio/lens/ (관찰하는 개발자 컨셉, 회사 이름 없음) |
 
 - 새 회사 버전: `main`에서 `site/<회사>` 브랜치를 만들고 푸시하면 `/<회사>/` 주소로 배포됩니다.
 - 모든 버전에 들어가야 하는 수정(오타, 디자인)은 `main`에서 고친 뒤 각 브랜치에 `git merge main`으로 가져옵니다.
