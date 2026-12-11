@@ -18,10 +18,7 @@
       content="기획부터 배포까지 혼자 끝냅니다. 구현은 AI 팀원이, 판단과 검증은 직접 합니다."
     />
     <!-- 배포 주소가 바뀌면 아래 두 줄의 주소도 함께 바꿔 주세요 (미리보기 이미지는 절대 주소여야 해요) -->
-    <meta
-      property="og:url"
-      content="https://jin-dooly.github.io/Portfolio/"
-    />
+    <meta property="og:url" content="https://jin-dooly.github.io/Portfolio/" />
     <meta
       property="og:image"
       content="https://jin-dooly.github.io/Portfolio/assets/og.png"
@@ -625,118 +622,117 @@
         </div>
       </div>
 
-      <!-- 2-2. 결정 기록 -->
+      <!-- 2-2. AI 설계 검증 -->
       <div class="subblk">
         <div class="sub-h reveal">
-          <span class="k">결정 기록</span>
-          <h3>결정은 남기고, 틀리면 되돌립니다</h3>
-          <p>
-            내 머리 위 비행기 PLAN.md에 날짜와 이유를 남긴 결정 26개 중 5개예요.
-            마우스를 올리면 무엇이 바뀌었는지 보여요.
-          </p>
+          <span class="k">설계 검증</span>
+          <h3>AI의 설계를 캐묻습니다</h3>
+          <p>내 머리 위 비행기를 만들며 실제로 겪은 일이에요.</p>
         </div>
-        <div class="dlog reveal" id="dlog">
-          <div class="d open">
-            <button class="d-row">
-              <span class="d-date">11.08</span
-              ><span class="d-title">기본 위치</span
-              ><span class="d-chg">송파구 → <b>인천공항</b></span
-              ><span class="d-x" aria-hidden="true"></span>
-            </button>
-            <div class="d-body">
-              <div class="diff">
-                <div class="del">- 기본 위치: 송파구</div>
-                <div class="add">+ 기본 위치: 인천공항</div>
-              </div>
-              <p>
-                비행기가 가장 많이 지나는 곳이라, 위치 권한을 거절한 리뷰어도 빈
-                지도 대신 <b>움직이는 비행기</b>를 보게 됨
-              </p>
-            </div>
-          </div>
-          <div class="d reverted">
-            <button class="d-row">
-              <span class="d-date">11.09</span
-              ><span class="d-title">메인 데이터 소스</span
-              ><span class="d-chg">adsb.lol → <b>adsb.fi</b></span
-              ><span class="d-tag">되돌림</span
-              ><span class="d-x" aria-hidden="true"></span>
-            </button>
-            <div class="d-body">
-              <div class="diff">
-                <div class="del">- 메인: adsb.lol / 예비: adsb.fi</div>
-                <div class="add">+ 메인: adsb.fi / 예비: adsb.lol</div>
-              </div>
-              <p>
-                adsb.lol은 제한 기준이 공개되지 않았고, 실제로
-                <b>호출 제한(429)</b>이 자주 났음
-              </p>
-            </div>
-          </div>
-          <div class="d">
-            <button class="d-row">
-              <span class="d-date">11.09</span
-              ><span class="d-title">메인 데이터 소스</span
-              ><span class="d-chg">adsb.fi → <b>adsb.lol</b></span
-              ><span class="d-tag back">다시 되돌림</span
-              ><span class="d-x" aria-hidden="true"></span>
-            </button>
-            <div class="d-body">
-              <div class="diff">
-                <div class="del">- 메인: adsb.fi / 예비: adsb.lol</div>
-                <div class="add">+ 메인: adsb.lol / 예비: adsb.fi</div>
-              </div>
-              <p>
-                직접 써 보니 adsb.fi는 응답이 <b>약 2초 늦고</b> 시각이 초
-                단위라 따라가기가 어색했음. 호출 제한은 소스를 바꾸는 대신
-                <b>지역 통째 조회와 요청 간격 1.1초</b>로 대응
-              </p>
-            </div>
-          </div>
-          <div class="d">
-            <button class="d-row">
-              <span class="d-date">11.09</span
-              ><span class="d-title">따라가기 조회 간격</span
-              ><span class="d-chg">10초 → <b>5초</b></span
-              ><span class="d-tag back">다시 되돌림</span
-              ><span class="d-x" aria-hidden="true"></span>
-            </button>
-            <div class="d-body">
-              <div class="diff">
-                <div class="del">- 따라가기 조회 간격: 10초</div>
-                <div class="add">+ 따라가기 조회 간격: 5초</div>
-              </div>
-              <p>
-                호출 제한 때문에 10초로 늘렸지만, 선회 중
-                <b>예측 오차가 4배쯤</b> 커져 10초마다 화면이 옆으로 끌렸음
-              </p>
-            </div>
-          </div>
-          <div class="d">
-            <button class="d-row">
-              <span class="d-date">11.10</span
-              ><span class="d-title">서버 깨워 두기</span
-              ><span class="d-chg">GitHub Actions → <b>cron-job.org</b></span
-              ><span class="d-x" aria-hidden="true"></span>
-            </button>
-            <div class="d-body">
-              <div class="diff">
-                <div class="del">
-                  - 깨우기 호출: GitHub Actions 예약 실행 (10분마다)
+        <div class="catch reveal">
+          <p class="catch-feature">
+            <b>배경 설명</b>
+            PC에서 탭을 열어 두기만 하고 보지 않는 사람이 외부 API 호출 한도를
+            낭비하지 않도록, 탭이 3분 넘게 숨겨지면 비행기 데이터 구독을 잠시
+            풀고, 다시 보면 바로 이어받는 기능을 구현하던 중이었습니다. 테스트는
+            모두 통과했는데, 브라우저에서는 앱이 열리자마자 멈췄습니다.
+          </p>
+
+          <div class="catch-grid">
+            <ol class="catch-steps">
+              <li>
+                <b>AI의 첫 설계</b>
+                <p>
+                  테스트에서 3분을 기다리지 않으려면 타이머를 가짜로 바꿔 끼울
+                  수 있어야 한다고 보고, 타이머를 인자로 주입받도록 설계. 테스트
+                  외에는 기본값으로 진짜
+                  <code>setTimeout</code>을 객체에 담아 씀
+                </p>
+                <figure class="catch-code step-code">
+                  <pre><code>export const createHiddenPause = ({
+  ...,
+<span class="cc-hl">  timers = { setTimeout, clearTimeout }, // 기본값은 전역 함수</span>
+}) =&gt; {
+  // ...
+<span class="cc-hl">  timer = timers.setTimeout(() =&gt; { ... }, delayMs);</span>
+};</code></pre>
+                </figure>
+              </li>
+              <li>
+                <b>문제</b>
+                <p>
+                  Vitest 테스트는 모두 통과했지만, 브라우저에서는 열자마자
+                  <code>Illegal invocation</code>으로 오류 화면이 뜸
+                </p>
+              </li>
+              <li>
+                <b>AI의 1차 수정</b>
+                <p>
+                  객체에서 꺼내 부른 <code>timers.setTimeout()</code>의
+                  <code>this</code>가 window가 아니어서 브라우저는 막고 Node는
+                  막지 않음. AI는 화살표 함수로 감싸 고치고 "실제 브라우저에서
+                  확인했다"고 보고함
+                </p>
+                <figure class="catch-code step-code">
+                  <pre><code>timers = {
+<span class="cc-hl">  setTimeout: (fn, ms) =&gt; setTimeout(fn, ms),</span>
+<span class="cc-hl">  clearTimeout: (id) =&gt; clearTimeout(id),</span>
+}
+<span class="cc-c">// 화살표 함수 안에서 그냥 부르므로 this 문제가 없음</span>
+<span class="cc-c">// 하지만 코드가 복잡해져 유지보수 부담과 2차 실수 가능성이 커짐</span></code></pre>
+                </figure>
+              </li>
+              <li class="is-key">
+                <b>캐물은 질문</b>
+                <div class="catch-qa">
+                  <q>브라우저에서 확인한 방법은?</q>
+                  <p>
+                    확인 방법을 되물어 보니, 탭을 실제로 숨긴 게 아니라 브라우저
+                    콘솔에서 숨김 상태를 흉내 낸 것이었음
+                  </p>
                 </div>
-                <div class="add">
-                  + 깨우기 호출: cron-job.org (10분마다, 새벽에는 멈춤)
+                <div class="catch-qa">
+                  <q>테스트하려면 꼭 주입받아야 하나?</q>
+                  <p>
+                    테스트를 위해 코드가 복잡해지는 것을 경계해 타이머 주입의
+                    필요성을 물었고, Vitest 가짜 타이머가 전역 타이머를 대체해
+                    주입이 불필요하며 실제로 쓰는 테스트도 없음을 확인. AI가
+                    설계 실수를 인정함
+                  </p>
                 </div>
-              </div>
-              <p>
-                Render 무료 서버는 15분 동안 요청이 없으면 잠들어 첫 접속이 1분
-                가까이 걸렸음. GitHub Actions 예약이 실제로는
-                <b>5~8시간씩 밀려</b> 서버가 계속 잠들어서 도구를 바꿈. 새벽에
-                멈추는 건 무료 서비스 두 개가 <b>월 750시간</b>을 나눠 쓰게
-                하려는 것
-              </p>
-            </div>
+              </li>
+              <li>
+                <b>수정</b>
+                <p>
+                  <b
+                    >쓰이지 않는 주입 경로를 지워 같은 실수가 생길 자리를
+                    없앰</b
+                  >
+                  테스트 6개 그대로 통과, 실제 브라우저에서 오류 0건 다시 확인
+                </p>
+                <figure class="catch-code step-code">
+                  <pre><code>export const createHiddenPause = ({
+  ...,
+<span class="cc-del">- timers = { setTimeout, clearTimeout },</span>
+}) =&gt; {
+  let timer: ReturnType&lt;typeof setTimeout&gt; | null = null;
+  // ...
+<span class="cc-add">+ timer = setTimeout(() =&gt; { timer = null; setPaused(true); }, delayMs);</span>
+};
+<span class="cc-c">// 테스트는 vi.useFakeTimers()가 전역 setTimeout을 바꿔 끼움</span></code></pre>
+                </figure>
+              </li>
+            </ol>
           </div>
+
+          <p class="catch-learn">
+            이 사례로, AI가 빠르게 만들어 줄수록 "왜"를 묻고 설계를 검증하며
+            책임지는 건 제 몫이라는 걸 느꼈습니다.<br />
+            <b
+              >어떻게 확인했는지, 정말 필요한 코드인지를 물으며 AI의 작업을
+              검증합니다.</b
+            >
+          </p>
         </div>
       </div>
 

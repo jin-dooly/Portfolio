@@ -225,15 +225,6 @@ function showRule(i) {
 ruleBtns.forEach((b) => ['mouseenter', 'focus', 'click'].forEach((ev) => b.addEventListener(ev, () => showRule(+b.dataset.r))));
 showRule(0);
 
-// 결정 기록: 펼치기
-// 결정 기록: 마우스를 올린 줄만 펼침 (마우스가 떠나도 마지막 줄은 열어 둠)
-const dItems = [...document.querySelectorAll('#dlog .d')];
-const openD = (d) => dItems.forEach((x) => x.classList.toggle('open', x === d));
-dItems.forEach((d) => {
-  d.addEventListener('mouseenter', () => { if (canHover.matches) openD(d); });
-  d.querySelector('.d-row').addEventListener('click', () => openD(d));
-});
-
 // 하루 흐름: 스크롤로 화면에 들어올 때마다 메시지가 하나씩 올라옴 (반복 재생은 하지 않음)
 const chatMsgs = [...document.querySelectorAll('#chat .cm')];
 let chatTimers = [];
